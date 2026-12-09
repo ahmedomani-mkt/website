@@ -282,6 +282,11 @@ section{padding:clamp(72px,12vw,180px) 0;position:relative}
 .service-inline-media-box{height:110px;border:1px solid var(--line);position:relative;background:var(--p2);display:flex;align-items:center;padding:0 20px}
 .service-inline-media-box::before{content:'';position:absolute;inset:0;opacity:.55;background-image:repeating-linear-gradient(var(--sv-angle,115deg),var(--line2) 0 1px,transparent 1px 22px)}
 .service-inline-num{position:relative;font-family:var(--font-display);font-weight:800;font-size:52px;line-height:1;color:var(--red)}
+.service-row[data-img] .service-inline-media-box.has-img{height:auto;aspect-ratio:1/1;padding:0;border:0;background:var(--p2)}
+.service-row[data-img] .service-inline-media-box.has-img::before{display:none}
+.service-inline-media-box.has-img img{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:899px){.service-row[data-img].open .service-inline-media{max-height:min(92vw,520px)}}
+@media(min-width:900px){.service-row[data-img] .service-inline-media{display:none}}
 .service-arrow{flex-shrink:0;color:var(--ink3);transition:transform .3s var(--ease);padding-top:10px;font-size:14px}
 .service-row.open .service-arrow{transform:rotate(90deg);color:var(--red)}
 
@@ -805,7 +810,7 @@ footer{padding:0 var(--pad);background:var(--p1)}
           <div class="service-body">
             <div class="service-title">التسويق الإلكتروني</div>
             <div class="service-desc">إدارة حملات ومحتوى السوشيال ميديا لمراكز ومعارض السيارات — من الفكرة للنتيجة.</div>
-            <div class="service-inline-media"><div class="service-inline-media-box"></div></div>
+            <div class="service-inline-media"><div class="service-inline-media-box has-img"><img src="assets/cards/svc-1.jpg" alt="التسويق الإلكتروني" loading="lazy" decoding="async"></div></div>
           </div>
           <i class="bi bi-arrow-left service-arrow"></i>
         </div>
@@ -814,7 +819,7 @@ footer{padding:0 var(--pad);background:var(--p1)}
           <div class="service-body">
             <div class="service-title">المحتوى والإنتاج الإبداعي</div>
             <div class="service-desc">تصوير ومونتاج فيديوهات وصور منتج تناسب طبيعة قطاع السيارات وتفاصيله.</div>
-            <div class="service-inline-media"><div class="service-inline-media-box"><span class="service-inline-num">02</span></div></div>
+            <div class="service-inline-media"><div class="service-inline-media-box has-img"><img src="assets/cards/svc-2.jpg" alt="المحتوى والإنتاج الإبداعي" loading="lazy" decoding="async"></div></div>
           </div>
           <i class="bi bi-arrow-left service-arrow"></i>
         </div>
@@ -823,7 +828,7 @@ footer{padding:0 var(--pad);background:var(--p1)}
           <div class="service-body">
             <div class="service-title">الإعلانات الممولة</div>
             <div class="service-desc">حملات ممولة على السوشيال ميديا وجوجل، مبنية على بيانات حقيقية مش تخمين.</div>
-            <div class="service-inline-media"><div class="service-inline-media-box"><span class="service-inline-num">03</span></div></div>
+            <div class="service-inline-media"><div class="service-inline-media-box has-img"><img src="assets/cards/svc-3.jpg" alt="الإعلانات الممولة" loading="lazy" decoding="async"></div></div>
           </div>
           <i class="bi bi-arrow-left service-arrow"></i>
         </div>
@@ -832,7 +837,7 @@ footer{padding:0 var(--pad);background:var(--p1)}
           <div class="service-body">
             <div class="service-title">الهوية البصرية للسيارات</div>
             <div class="service-desc">شعار وهوية بصرية كاملة لمركزك أو معرضك، متسقة على كل نقاط التواصل مع العميل.</div>
-            <div class="service-inline-media"><div class="service-inline-media-box"><span class="service-inline-num">04</span></div></div>
+            <div class="service-inline-media"><div class="service-inline-media-box has-img"><img src="assets/cards/svc-4.jpg" alt="الهوية البصرية للسيارات" loading="lazy" decoding="async"></div></div>
           </div>
           <i class="bi bi-arrow-left service-arrow"></i>
         </div>
@@ -850,7 +855,7 @@ footer{padding:0 var(--pad);background:var(--p1)}
           <div class="service-body">
             <div class="service-title">إدارة السوشيال ميديا</div>
             <div class="service-desc">جدولة ونشر ومتابعة يومية لصفحاتك، بخطة محتوى مبنية على قطاع السيارات تحديدًا.</div>
-            <div class="service-inline-media"><div class="service-inline-media-box"><span class="service-inline-num">06</span></div></div>
+            <div class="service-inline-media"><div class="service-inline-media-box has-img"><img src="assets/cards/svc-6.jpg" alt="إدارة السوشيال ميديا" loading="lazy" decoding="async"></div></div>
           </div>
           <i class="bi bi-arrow-left service-arrow"></i>
         </div>
