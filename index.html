@@ -193,6 +193,7 @@ nav.solid{background:var(--nav-bg);border-bottom-color:var(--line)}
 .hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden;display:none;touch-action:pan-y}
 .hero-bg::after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(11,11,12,.15) 0%,rgba(11,11,12,.72) 52%,rgba(11,11,12,.95) 100%)}
 .hero-bg img{width:100%;height:100%;object-fit:cover}
+@media(max-width:760px){.hero-bg img{object-position:14% 50%}}
 .hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease;transform:scale(1.1);will-change:transform}
 .hero-slide.active{opacity:1}
 .hero.media-in .hero-slide.active{transition:opacity 1.1s ease,transform 1.6s cubic-bezier(.16,1,.3,1);transform:scale(1)}
