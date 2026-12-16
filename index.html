@@ -219,6 +219,14 @@ nav.solid{background:var(--nav-bg);border-bottom-color:var(--line)}
 
 /* ══ SECTION HEAD — editorial, right-aligned (not artificially centered) ══ */
 section{padding:clamp(72px,12vw,180px) 0;position:relative}
+/* red-glass section art: object on the left, blended so the black disappears */
+.sec-art::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:var(--art) left center/auto 100% no-repeat;mix-blend-mode:screen;opacity:.5}
+.sec-art>.container{position:relative;z-index:1}
+#intro{--art:url(assets/hero/bg-gauge.jpg)}
+#faq{--art:url(assets/hero/bg-chat.jpg)}
+#intro::before{opacity:.32}
+@media(max-width:760px){.sec-art::before{opacity:.28;background-position:12% center}}
+
 .sec-head{text-align:right;max-width:var(--measure);margin:0 0 clamp(40px,6vw,64px) auto}
 .sec-head .eyebrow{margin-bottom:18px}
 .sec-title{font-size:clamp(38px,7vw,84px);font-weight:700;line-height:1.02;letter-spacing:-.03em;color:var(--ink)}
@@ -724,7 +732,7 @@ footer{padding:0 var(--pad);background:var(--p1)}
 
 <!-- ══ 2 · BRAND STATEMENT — massive editorial claim, image set inline
      as a word-replacement chip (not a card, not a separate hero) ══════ -->
-<section id="intro" class="bg-1 statement-sec">
+<section id="intro" class="sec-art bg-1 statement-sec">
   <div class="container">
     <div class="intro-statement">
       <span class="eyebrow">مش وكالة تسويق عامة</span>
@@ -1158,7 +1166,7 @@ footer{padding:0 var(--pad);background:var(--p1)}
 </section>
 
 <!-- ══ FAQ ═══════════════════════════════════════════ -->
-<section id="faq" class="bg-2" style="display:none">
+<section id="faq" class="sec-art bg-2" style="display:none">
   <div class="container">
     <div class="sec-head">
       <h2 class="sec-title">الأسئلة الشائعة</h2>
