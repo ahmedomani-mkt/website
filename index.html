@@ -778,9 +778,23 @@ footer{padding:0 var(--pad);background:var(--p1)}
           <div><b>1,035</b><span>محادثة من الإعلانات</span></div>
           <div><b>7.1</b><span>جنيه تكلفة المحادثة</span></div>
         </div>
-        <button type="button" class="btn-secondary" onclick="openCaseLb(0)"><i class="bi bi-images"></i> شوف التصميمات (20)</button>
+        <button type="button" class="btn-secondary" onclick="openCaseLb('cardiff',0)"><i class="bi bi-images"></i> شوف التصميمات (20)</button>
       </div>
-      <div class="case-grid" id="caseGrid"></div>
+      <div class="case-grid" id="caseGrid_cardiff"></div>
+    </article>
+
+    <article class="case fade-up" id="caseOstora">
+      <div class="case-info">
+        <img class="case-logo" src="assets/logos/alostora.png" alt="Al Ostora BMW Service Center" width="240" height="100" loading="lazy">
+        <h3>الأسطورة — BMW Service Center</h3>
+        <p>إعلانات لمركز صيانة BMW: التشخيص بالكمبيوتر، العفشة والفتيس، قطع الغيار، وعروض الفحص المجاني والخصومات، بهوية كحلية موحدة.</p>
+        <div class="case-stats">
+          <div><b>2,743</b><span>محادثة من الإعلانات</span></div>
+          <div><b>13.6</b><span>جنيه تكلفة المحادثة</span></div>
+        </div>
+        <button type="button" class="btn-secondary" onclick="openCaseLb('ostora',0)"><i class="bi bi-images"></i> شوف التصميمات (13)</button>
+      </div>
+      <div class="case-grid" id="caseGrid_ostora"></div>
     </article>
 
     <div class="results-block fade-up">
@@ -1634,14 +1648,16 @@ function injectTikTokPixel(id){
 }
 
 // ── CASE STUDY (Cardiff) — static images shipped in the repo ──
-var caseImgs=[];for(var ci=1;ci<=20;ci++)caseImgs.push('assets/work/cardiff/c'+String(ci).padStart(2,'0')+'.jpg');
-var caseIdx=0;
-(function(){var g=document.getElementById('caseGrid');if(!g)return;
-  g.innerHTML=caseImgs.slice(0,9).map(function(s,i){return'<button type="button" onclick="openCaseLb('+i+')" aria-label="تصميم '+(i+1)+'"><img src="'+s+'" alt="تصميم كارديف '+(i+1)+'" loading="lazy" width="300" height="300"></button>'}).join('')})();
-function openCaseLb(i){caseIdx=i;showCaseLb();document.getElementById('caseLb').classList.add('open');document.body.style.overflow='hidden'}
+var caseSets={cardiff:{n:'كارديف',imgs:[]},ostora:{n:'الأسطورة',imgs:[]}};
+for(var ci=1;ci<=20;ci++)caseSets.cardiff.imgs.push('assets/work/cardiff/c'+String(ci).padStart(2,'0')+'.jpg');
+for(var oi=1;oi<=13;oi++)caseSets.ostora.imgs.push('assets/work/ostora/o'+String(oi).padStart(2,'0')+'.jpg');
+var caseIdx=0,caseKey='cardiff';
+Object.keys(caseSets).forEach(function(k){var g=document.getElementById('caseGrid_'+k);if(!g)return;var set=caseSets[k];
+  g.innerHTML=set.imgs.slice(0,9).map(function(s,i){return'<button type="button" onclick="openCaseLb(\''+k+'\','+i+')" aria-label="تصميم '+(i+1)+'"><img src="'+s+'" alt="تصميم '+set.n+' '+(i+1)+'" loading="lazy" width="300" height="300"></button>'}).join('')});
+function openCaseLb(k,i){caseKey=k;caseIdx=i;showCaseLb();document.getElementById('caseLb').classList.add('open');document.body.style.overflow='hidden'}
 function closeCaseLb(){document.getElementById('caseLb').classList.remove('open');document.body.style.overflow=''}
-function stepCaseLb(d){caseIdx=(caseIdx+d+caseImgs.length)%caseImgs.length;showCaseLb()}
-function showCaseLb(){document.getElementById('caseLbImg').src=caseImgs[caseIdx];document.getElementById('caseLbN').textContent=(caseIdx+1)+' / '+caseImgs.length}
+function stepCaseLb(d){var n=caseSets[caseKey].imgs.length;caseIdx=(caseIdx+d+n)%n;showCaseLb()}
+function showCaseLb(){var im=caseSets[caseKey].imgs;document.getElementById('caseLbImg').src=im[caseIdx];document.getElementById('caseLbN').textContent=(caseIdx+1)+' / '+im.length}
 window.openCaseLb=openCaseLb;window.closeCaseLb=closeCaseLb;window.stepCaseLb=stepCaseLb;
 document.addEventListener('keydown',function(e){var lb=document.getElementById('caseLb');if(!lb||!lb.classList.contains('open'))return;if(e.key==='Escape')closeCaseLb();if(e.key==='ArrowRight')stepCaseLb(1);if(e.key==='ArrowLeft')stepCaseLb(-1)});
 
