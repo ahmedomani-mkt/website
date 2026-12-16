@@ -761,6 +761,103 @@ footer{padding:0 var(--pad);background:var(--p1)}
   </div>
 </section>
 
+<!-- ══ 3.9 · CASE STUDY: CARDIFF + META RESULTS + PRINT CLIENTS (static, assets in repo) ══ -->
+<section id="cases" class="bg-2">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">سابقة أعمال</span>
+      <h2 class="sec-title">تصميمات بتبيع، ونتايج بتتقاس</h2>
+    </div>
+
+    <article class="case fade-up" id="caseCardiff">
+      <div class="case-info">
+        <img class="case-logo" src="assets/logos/cardiff.png" alt="Cardiff auto service center" height="64" loading="lazy">
+        <h3>كارديف</h3>
+        <p>مركز خدمة سيارات في مدينة نصر: قوائم أسعار وعروض وحملة «العودة للمدارس».</p>
+        <button type="button" class="btn-secondary" onclick="openCaseLb('cardiff',0)"><i class="bi bi-images"></i> كل التصميمات (20)</button>
+      </div>
+      <div class="case-grid" id="caseGrid_cardiff"></div>
+    </article>
+
+    <article class="case fade-up" id="caseOstora">
+      <div class="case-info">
+        <img class="case-logo" src="assets/logos/alostora.png" alt="Al Ostora BMW Service Center" height="64" loading="lazy">
+        <h3>الأسطورة</h3>
+        <p>مركز صيانة BMW: التشخيص بالكمبيوتر وقطع الغيار وعروض الفحص المجاني.</p>
+        <button type="button" class="btn-secondary" onclick="openCaseLb('ostora',0)"><i class="bi bi-images"></i> كل التصميمات (13)</button>
+      </div>
+      <div class="case-grid" id="caseGrid_ostora"></div>
+    </article>
+
+    <div class="results-block fade-up">
+      <div class="results-head">
+        <h3>نتايج إعلاناتنا على ميتا</h3>
+        <p>محادثات حقيقية من حملات الرسائل — حتى ديسمبر 2026.</p>
+      </div>
+      <div class="results-total">
+        <div><b>7,970</b><span>محادثة</span></div>
+        <div><b>69,850</b><span>جنيه ميزانية إعلانات</span></div>
+      </div>
+      <div class="results-grid">
+        <div class="res-card"><span class="res-name">الأسطورة</span><b>2,743</b><span>13.6 جنيه للمحادثة</span></div>
+        <div class="res-card"><span class="res-name">سبيد</span><b>2,857</b><span>3.7 جنيه للمحادثة</span></div>
+        <div class="res-card"><span class="res-name">كارديف</span><b>1,035</b><span>7.1 جنيه للمحادثة</span></div>
+        <div class="res-card"><span class="res-name">القيصر</span><b>1,335</b><span>11.0 جنيه للمحادثة</span></div>
+      </div>
+    </div>
+
+    <div class="print-block fade-up">
+      <h3>طباعة وتنفيذ لمراكز السيارات</h3>
+      <div class="print-logos">
+        <img src="assets/logos/alpina.png" alt="Alpina" loading="lazy">
+        <img src="assets/logos/gt.png" alt="GT Mercedes" loading="lazy">
+        <img src="assets/logos/mworld.png" alt="M World" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+<div class="case-lb" id="caseLb" onclick="if(event.target===this)closeCaseLb()" role="dialog" aria-modal="true" aria-label="تصميمات كارديف">
+  <button type="button" class="case-lb-x" onclick="closeCaseLb()" aria-label="إغلاق"><i class="bi bi-x-lg"></i></button>
+  <button type="button" class="case-lb-nav prev" onclick="stepCaseLb(1)" aria-label="التالي"><i class="bi bi-chevron-right"></i></button>
+  <img id="caseLbImg" alt="">
+  <button type="button" class="case-lb-nav next" onclick="stepCaseLb(-1)" aria-label="السابق"><i class="bi bi-chevron-left"></i></button>
+  <span class="case-lb-n" id="caseLbN"></span>
+</div>
+<style>
+#cases .case{display:grid;gap:clamp(20px,4vw,48px);grid-template-columns:1fr;align-items:center;padding-block:clamp(28px,4vw,48px);border-top:1px solid var(--line)}
+@media(min-width:900px){#cases .case{grid-template-columns:minmax(260px,.7fr) 1.5fr}}
+.case-logo{height:64px;width:auto;max-width:220px;margin-bottom:24px;display:block;object-fit:contain;object-position:right}
+.case-info h3{font-size:clamp(26px,3.4vw,38px);font-weight:700;margin-bottom:10px}
+.case-info p{font-size:15px;line-height:1.7;color:var(--ink2);margin-bottom:24px;max-width:36ch}
+.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.case-grid button{position:relative;padding:0;border:1px solid var(--line);background:var(--p3);cursor:pointer;aspect-ratio:1;overflow:hidden;transition:border-color .2s}
+.case-grid button:hover,.case-grid button:focus-visible{border-color:var(--red)}
+.case-grid img{width:100%;height:100%;object-fit:cover;display:block}
+.case-more{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.66);color:#fff;font-family:var(--font-display);font-weight:800;font-size:clamp(28px,4vw,44px)}
+.results-block,.print-block{padding-block:clamp(32px,5vw,56px);border-top:1px solid var(--line)}
+.results-head h3,.print-block h3{font-size:clamp(22px,3vw,30px);font-weight:700;margin-bottom:8px}
+.results-head p{font-size:14.5px;color:var(--ink2);margin-bottom:24px}
+.results-total{display:flex;flex-wrap:wrap;gap:clamp(28px,6vw,72px);margin-bottom:28px}
+.results-total b,.res-card b{display:block;font-family:var(--font-display);font-weight:800;font-size:clamp(38px,5vw,60px);line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.results-total span{display:block;margin-top:8px;font-size:13px;color:var(--ink2)}
+.results-grid{display:grid;gap:10px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:760px){.results-grid{grid-template-columns:repeat(4,1fr)}}
+.res-card{background:var(--p2);border:1px solid var(--line);border-inline-start:2px solid var(--red);padding:18px 20px}
+.res-card .res-name{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:10px;display:block}
+.res-card b{font-size:clamp(28px,3vw,38px);margin-bottom:6px}
+.res-card span:last-child{font-size:12.5px;color:var(--ink2)}
+.print-logos{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(28px,5vw,64px);margin-top:24px}
+.print-logos img{height:clamp(54px,7vw,76px);width:auto;max-width:200px;object-fit:contain}
+.case-lb{position:fixed;inset:0;z-index:900;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:56px 16px}
+.case-lb.open{display:flex}
+.case-lb img{max-width:min(92vw,860px);max-height:84vh;object-fit:contain;border:1px solid var(--line2)}
+.case-lb-x,.case-lb-nav{position:absolute;background:var(--p2);color:var(--ink);border:1px solid var(--line2);width:46px;height:46px;font-size:18px;cursor:pointer}
+.case-lb-x{top:14px;left:14px}
+.case-lb-nav{top:50%;transform:translateY(-50%)}
+.case-lb-nav.prev{right:14px}.case-lb-nav.next{left:14px}
+.case-lb-n{position:absolute;bottom:16px;font-family:var(--mono);font-size:13px;color:var(--ink2)}
+</style>
+
 <!-- ══ 4 · PORTFOLIO: ADS — off-white ════════════════ -->
 <section id="portfolio" class="bg-2" style="padding-bottom:40px">
   <div class="container">
@@ -1538,6 +1635,21 @@ function injectTikTokPixel(id){
   s.innerHTML='!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"];ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.load=function(e){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{};ttq._i[e]=[];var o=document.createElement("script");o.async=!0;o.src=i+"?sdkid="+e;var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};ttq.load(\''+id+'\');ttq.page();}(window,document,\'ttq\');';
   document.head.appendChild(s);
 }
+
+// ── CASE STUDY (Cardiff) — static images shipped in the repo ──
+var caseSets={cardiff:{n:'كارديف',imgs:[]},ostora:{n:'الأسطورة',imgs:[]}};
+for(var ci=1;ci<=20;ci++)caseSets.cardiff.imgs.push('assets/work/cardiff/c'+String(ci).padStart(2,'0')+'.jpg');
+for(var oi=1;oi<=13;oi++)caseSets.ostora.imgs.push('assets/work/ostora/o'+String(oi).padStart(2,'0')+'.jpg');
+var caseIdx=0,caseKey='cardiff';
+Object.keys(caseSets).forEach(function(k){var g=document.getElementById('caseGrid_'+k);if(!g)return;var set=caseSets[k];
+  var more=set.imgs.length-6;
+  g.innerHTML=set.imgs.slice(0,6).map(function(s,i){var ov=(i===5&&more>0)?'<span class="case-more">+'+more+'</span>':'';return'<button type="button" onclick="openCaseLb(\''+k+'\','+i+')" aria-label="تصميم '+(i+1)+'"><img src="'+s+'" alt="تصميم '+set.n+' '+(i+1)+'" loading="lazy" width="300" height="300">'+ov+'</button>'}).join('')});
+function openCaseLb(k,i){caseKey=k;caseIdx=i;showCaseLb();document.getElementById('caseLb').classList.add('open');document.body.style.overflow='hidden'}
+function closeCaseLb(){document.getElementById('caseLb').classList.remove('open');document.body.style.overflow=''}
+function stepCaseLb(d){var n=caseSets[caseKey].imgs.length;caseIdx=(caseIdx+d+n)%n;showCaseLb()}
+function showCaseLb(){var im=caseSets[caseKey].imgs;document.getElementById('caseLbImg').src=im[caseIdx];document.getElementById('caseLbN').textContent=(caseIdx+1)+' / '+im.length}
+window.openCaseLb=openCaseLb;window.closeCaseLb=closeCaseLb;window.stepCaseLb=stepCaseLb;
+document.addEventListener('keydown',function(e){var lb=document.getElementById('caseLb');if(!lb||!lb.classList.contains('open'))return;if(e.key==='Escape')closeCaseLb();if(e.key==='ArrowRight')stepCaseLb(1);if(e.key==='ArrowLeft')stepCaseLb(-1)});
 
 var portMarketingData=[];
 // ── WORK CARDS — shared by both the ads-collage groups and the individual
